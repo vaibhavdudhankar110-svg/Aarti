@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Happy Birthday Aarti 🎂</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI;
+}
+
+body{
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+}
+
+/* main card */
+
+.container{
+width:92%;
+max-width:520px;
+background:white;
+border-radius:20px;
+padding:40px;
+text-align:center;
+box-shadow:0 20px 50px rgba(0,0,0,0.25);
+}
+
+/* pages */
+
+.page{
+display:none;
+animation:fade 1s;
+}
+
+.active{
+display:block;
+}
+
+h1{
+color:#ff4d6d;
+margin-bottom:15px;
+}
+
+p{
+font-size:18px;
+color:#444;
+line-height:1.6;
+margin-bottom:20px;
+}
+
+/* button */
+
+button{
+padding:12px 28px;
+border:none;
+border-radius:30px;
+background:#ff4d6d;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+background:#e63956;
+}
+
+/* stickers */
+
+.stickers{
+font-size:40px;
+margin:20px 0;
+animation:float 3s ease-in-out infinite alternate;
+}
+
+@keyframes float{
+from{transform:translateY(0)}
+to{transform:translateY(-10px)}
+}
+
+/* fade animation */
+
+@keyframes fade{
+from{opacity:0; transform:scale(.9)}
+to{opacity:1; transform:scale(1)}
+}
+
+/* balloons */
+
+.balloon{
+position:absolute;
+bottom:-100px;
+font-size:35px;
+animation:rise 8s linear infinite;
+}
+
+@keyframes rise{
+0%{transform:translateY(0)}
+100%{transform:translateY(-120vh)}
+}
+
+/* hearts */
+
+.heart{
+position:absolute;
+top:-50px;
+font-size:25px;
+animation:fall 7s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(0)}
+100%{transform:translateY(120vh)}
+}
+
+.final{
+font-size:24px;
+color:#ff4d6d;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- PAGE 1 -->
+
+<div class="page active" id="p1">
+
+<h1>🎂 Happy Birthday Aarti 🎂</h1>
+
+<div class="stickers">🎈 🎂 🌸 💖</div>
+
+<p>
+Today is a very special day because it’s your birthday.
+So I made this small birthday webpage just for you.
+</p>
+
+<button onclick="nextPage(2)">Open ➜</button>
+
+</div>
+
+
+<!-- PAGE 2 -->
+
+<div class="page" id="p2">
+
+<h1>🌸 Dear Aarti</h1>
+
+<div class="stickers">💐 🌸 🧸</div>
+
+<p>
+Even though we don’t talk a lot,
+I still wanted to wish you something special today.
+</p>
+
+<p>
+May your birthday be full of happiness and smiles.
+</p>
+
+<button onclick="nextPage(3)">Next ➜</button>
+
+</div>
+
+
+<!-- PAGE 3 -->
+
+<div class="page" id="p3">
+
+<h1>✨ Birthday Wish</h1>
+
+<div class="stickers">🎉 🎂 🎈</div>
+
+<p>
+May this year bring you success,
+joy, peace and lots of beautiful memories.
+</p>
+
+<p>
+You deserve all the happiness in the world.
+</p>
+
+<button onclick="nextPage(4)">Next ➜</button>
+
+</div>
+
+
+<!-- PAGE 4 -->
+
+<div class="page" id="p4">
+
+<h1>🌷 A Small Message</h1>
+
+<div class="stickers">💖 🌼 🌸</div>
+
+<p>
+Sometimes simple wishes carry the most genuine feelings.
+</p>
+
+<p>
+So today I just want to say
+Happy Birthday Aarti 🎂
+</p>
+
+<button onclick="nextPage(5)">Next ➜</button>
+
+</div>
+
+
+<!-- PAGE 5 -->
+
+<div class="page" id="p5">
+
+<h1>🌈 Keep Smiling</h1>
+
+<div class="stickers">🌸 💕 🌈</div>
+
+<p>
+Stay happy, stay confident,
+and keep shining in everything you do.
+</p>
+
+<p>
+Your smile can make any day brighter.
+</p>
+
+<button onclick="nextPage(6)">Final ➜</button>
+
+</div>
+
+
+<!-- PAGE 6 -->
+
+<div class="page" id="p6">
+
+<h1 class="final">🎉 Happy Birthday Aarti 🎉</h1>
+
+<div class="stickers">🎂 🎈 💖 🌸</div>
+
+<p>
+Wishing you a wonderful year ahead
+filled with success, happiness and positivity.
+</p>
+
+<p>
+Enjoy your special day ✨
+</p>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* page switch */
+
+function nextPage(n){
+
+let pages=document.querySelectorAll(".page")
+
+pages.forEach(p=>p.classList.remove("active"))
+
+document.getElementById("p"+n).classList.add("active")
+
+}
+
+/* balloons */
+
+function createBalloon(){
+
+let b=document.createElement("div")
+
+b.className="balloon"
+
+b.innerHTML="🎈"
+
+b.style.left=Math.random()*100+"vw"
+
+b.style.fontSize=(25+Math.random()*20)+"px"
+
+document.body.appendChild(b)
+
+setTimeout(()=>b.remove(),8000)
+
+}
+
+setInterval(createBalloon,900)
+
+/* hearts */
+
+function createHeart(){
+
+let h=document.createElement("div")
+
+h.className="heart"
+
+h.innerHTML="💖"
+
+h.style.left=Math.random()*100+"vw"
+
+document.body.appendChild(h)
+
+setTimeout(()=>h.remove(),7000)
+
+}
+
+setInterval(createHeart,1200)
+
+</script>
+
+</body>
+  </html>
